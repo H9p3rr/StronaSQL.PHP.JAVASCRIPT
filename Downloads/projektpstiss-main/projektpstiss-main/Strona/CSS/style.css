@@ -1,0 +1,363 @@
+@font-face {
+    font-family: BebasNeue;
+    src: url(../Czcionka/BebasNeue-Regular.ttf);
+}
+
+* {
+    font-family: BebasNeue, sans-serif;
+}
+
+html, body{
+    margin: 0;
+    padding: 0;
+    background-color: #ff9c22;
+    height: 100%;
+}
+
+#container{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#title {
+    width: 100%;
+    color: rgb(236, 236, 236);
+    background-color: rgb(21, 21, 21);
+    text-align: center;
+    margin: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+#GroupDescription {
+    display: flex;
+    position: relative;
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 100px;
+}
+
+.GroupDescriptionText {
+    color: rgb(236, 236, 236);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    width: 80%;
+}
+
+#GroupDescriptionBackground {
+    width: 100%;
+    height: auto;
+    filter: brightness(50%);
+}
+
+#bottom {
+    color: rgb(236, 236, 236);
+    background-color: #12589e;
+    width: 100%;
+    font-size: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.ContactInformation {
+    margin-left: 50px;
+    margin-right: 50px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.ContactMailAndPhone{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#nav-button{
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+}
+
+#open-nav{
+    font-size: 40px;
+    margin-right: 10px;
+    cursor: pointer;
+
+}
+
+@media (max-width: 970px){
+    h1 {
+        font-size: 40px;
+    }
+
+    p {
+        font-size: 30px;
+    }
+
+    #open-nav{
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 755px){
+    h1 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 20px;
+    }
+
+    #open-nav{
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 505px){
+    .GroupDescriptionText p {
+        font-size: 20px;
+    }
+}
+
+.Rules {
+    margin-right: 50px;
+}
+
+p {
+    padding: 1px;
+    margin: 1px;
+}
+
+.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    background-color: #3277bb;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+  
+.sidenav a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: rgb(21, 21, 21);
+    display: block;
+    transition: 0.3s;
+}
+  
+.sidenav a:hover {
+    color: #f1f1f1;
+}
+  
+.sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+  
+@media screen and (max-height: 450px) {
+    .sidenav {padding-top: 15px;}
+    .sidenav a {font-size: 18px;}
+}
+
+#title-Tag-Line {
+    font-size: 20px;
+}
+/* .card-item__bg{
+    width: 150px;
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    display: block;
+    position: relative;
+    margin: 30px auto;
+    transform: translate(0px, 50px);
+    z-index: 5;
+} */
+  
+/* form animation starts */
+.form {
+    margin-top: 50px;
+    background: #fff;
+    box-shadow: 0 30px 60px 0 rgba(90, 116, 148, 0.4);
+    border-radius: 5px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    left: 0;
+    right: 0;
+    position: absolute;
+    border-top: 5px solid #0e3721;
+  /*   z-index: 1; */
+    animation: bounce 1.5s infinite;
+}
+::-webkit-input-placeholder {
+    font-size: 1.3em;
+}
+
+.signup{
+    margin: 0 auto 5px 80px;
+}
+
+.signupHyperLink {
+    text-decoration: none;
+    color: #000000;
+}
+  
+.pageTitle{
+    font-size: 2em;
+    font-weight: bold;
+}
+  
+.name {
+    background-color: #ebebeb;
+}
+.name:hover {
+    border-bottom: 5px solid #0e3721;
+    height: 20px;
+    width: 330px;
+    transition: ease 0.5s;
+}
+  
+.email {
+    background-color: #ebebeb;
+    height: 2em;
+}
+  
+.email:hover {
+    border-bottom: 5px solid #0e3721;
+    height: 20px;
+    width: 330px;
+    transition: ease 0.5s;
+}
+  
+.formEntry {
+    display: block;
+    margin: 30px auto;
+    min-width: 300px;
+    padding: 10px;
+    border-radius: 2px;
+    border: none;
+    transition: all 0.5s ease 0s;
+}
+  
+.submit {
+    width: 200px;
+    color: white;
+    background-color: #0e3721;
+    font-size: 20px;
+}
+  
+.submit:hover {
+    box-shadow: 15px 15px 15px 5px rgba(78, 72, 77, 0.219);
+    transform: translateY(-3px);
+    width: 300px;
+    border-top: 5px solid #0e3750;
+    border-radius: 0%;
+}
+  
+input {
+    margin-top: 10px;
+}
+
+#formularz{
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.blok-formularz{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.formularz{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#wyszukajproblem {
+    width: 70%;
+    color: rgb(236, 236, 236);
+    background-color: rgb(21, 21, 21);
+    text-align: center;
+    margin: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+#rezerwacja {
+    width: 90%;
+    color: rgb(17, 17, 17);
+    text-align: left;
+    margin: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+#aktualnosci {
+    width: 90%;
+    color: rgb(17, 17, 17);
+    text-align: left;
+    margin: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+#tabelaaktualnosci {
+    width: 90%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.elementakt {
+    margin: 20px;
+    text-align: center;
+}
+
+.boxakt{
+    width: 250px;
+    height: 250px;
+    background-color: blue;
+    color: white;
+}
+
+.elementakt a{
+    text-decoration: none;
+    color: black;
+}
+
+.formularz input[type=text] {
+    height: 60px;
+    text-align: center;
+}

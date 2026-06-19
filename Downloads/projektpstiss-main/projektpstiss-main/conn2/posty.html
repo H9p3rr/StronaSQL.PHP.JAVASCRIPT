@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista postów</title>
+    <!-- Dodaj linki do arkuszy stylów, skryptów JS, itp. -->
+</head>
+<body>
+
+<header>
+    <!-- Tutaj możesz umieścić nagłówek strony -->
+    <h1>Lista postów</h1>
+    <!-- Dodaj nawigację, jeśli potrzebujesz -->
+</header>
+
+<main>
+    <!-- Formularz dodawania postów -->
+    <section id="add-post">
+        <h2>Dodaj nowy post</h2>
+        <form action="dodaj_post.php" method="post">
+            <input type="text" name="title" placeholder="Tytuł" required><br>
+            <textarea name="content" placeholder="Treść" rows="4" required></textarea><br>
+            <input type="text" name="author" placeholder="Autor" required><br>
+            <button type="submit">Dodaj post</button>
+        </form>
+    </section>
+
+    <!-- Lista postów -->
+    <section id="posts">
+        <h2>Posty</h2>
+        <!-- Tutaj wyświetl listę postów z bazy danych -->
+        <!-- Każdy post powinien zawierać tytuł, treść, datę oraz autora -->
+        <?php
+        // Połącz z bazą danych i pobierz posty
+        include 'conn.php';
+        $conn = new mysqli($servername, $username, $password, $dbname);
+        if ($conn->connect_error) {
+            die("Błąd połączenia z bazą danych: " . $conn->connect_error);
+        }
+        $sql = "SELECT * FROM posts";
+        $result = $conn->query($sql);
+        if ($result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                echo "<div class='post'>";
+                echo "<h3>" . $row['title'] . "</h3>";
+                echo "<p>" . $row['content'] . "</p>";
+                echo "<p><strong>Autor:</strong> " . $row['author'] . "</p>";
+                echo "<p><strong>Data:</strong> " . $row['date'] . "</p>";
+                echo "</div>";
+                // Formularz do dodawania komentarzy
+                echo "<form action='dodaj_komentarz.php' method='post'>";
+                echo "<input type='hidden' name='post_id' value='" . $row['id'] . "'>";
+                echo "<input type='text' name='comment_content' placeholder='Dodaj komentarz...' required>";
+                echo "<button type='submit'>Dodaj komentarz</button>";
+                echo "</form>";
+                // Wyświetlanie komentarzy do danego postu
+                $post_id = $row['id'];
+                $sql_comments = "SELECT * FROM comments WHERE post_id=$post_id";
+                $result_comments = $conn->query($sql_comments);
+                if ($result_comments->num_rows > 0) {
+                    echo "<div class='comments'>";
+                    while ($comment = $result_comments->fetch_assoc()) {
+                        echo "<p><strong>" . $comment['author'] . ":</strong> " . $comment['content'] . "</p>";
+                    }
+                    echo "</div>";
+                } else {
+                    echo "<p>Brak komentarzy.</p>";
+                }
+            }
+        } else {
+            echo "<p>Brak postów.</p>";
+        }
+        $conn->close();
+        ?>
+    </section>
+</main>
+
+<footer>
+    <!-- Tutaj możesz umieścić stopkę strony -->
+    <p>© 2024 Shooting Club. Wszelkie prawa zastrzeżone.</p>
+</footer>
+
+</body>
+</html>

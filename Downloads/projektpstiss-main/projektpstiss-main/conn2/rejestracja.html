@@ -1,0 +1,165 @@
+<div id="formularz">
+    <div class="blok-formularz"><div class="zdj"><img src="img/Logo.png" alt="Zdjęcie">DEKLARACJA CZŁONKOWSKA</div>
+        <form action="regist.php" method="post" class="formularz">
+            <div style="display: flex; flex-direction: column; width: 320px; margin-right: 10px; margin-top: 40px;">
+                <input type="text" name="full_name" placeholder="Imie i nazwisko" required>
+                <input type="text" name="pesel" placeholder="Pesel" required>
+                <input type="date" name="date_of_birth" placeholder="Data urodzenia" required>
+                <input type="text" name="parent_names" placeholder="Imiona rodziców" required>
+            </div>
+            <div style="display: flex; flex-direction: column; width: 320px; margin-right: 10px; margin-top: 40px;">
+                <input type="date" name="registration_date" placeholder="Data zgłoszenia" required>
+                <input type="text" name="identity_document_number" placeholder="Numer dokumentu tożsamości" required>
+                <input type="text" name="birth_place" placeholder="Miejsce urodzenia" required>
+                <input type="text" name="education" placeholder="Wykształcenie" required>
+            </div>
+            <div style="display: flex; flex-direction: column; width: 320px; margin-right: 10px; margin-top: 38px;">
+                <div class="adres">Adres zamieszkania</div>
+                <input type="text" name="address_street" placeholder="Ulica" required>
+                <input type="text" name="address_postal_code" placeholder="Kod pocztowy" required>
+                <input type="text" name="address_province" placeholder="Województwo" required>
+                <input type="text" name="phone_number" placeholder="Numer telefonu" required>
+            </div>
+            <div style="display: flex; flex-direction: column; width: 320px; margin-right: 10px; margin-top: 70px;">
+                <input type="text" name="address_house_number" placeholder="Numer domu" required>
+                <input type="text" name="address_apartment_number" placeholder="Numer mieszkania">
+                <input type="text" name="address_city" placeholder="Miejscowość" required>
+                <input type="email" name="email" placeholder="Adres e-mail" required>
+            </div>
+            <div class="przyciski">
+                <div class="uprawnienia">POSIADANE UPRAWNIENIA</div>
+                <div class="blok">
+                    <input type="checkbox" name="role[]" value="patent">
+                    <div class="span">PATENT</div>
+                </div>
+                <div class="blok">
+                    <input type="checkbox" name="license" value="1">
+                    <div class="span">LICENCJA</div>
+                </div>
+                <div class="blok">
+                    <input type="checkbox" name="role[]" value="instruktor">
+                    <div class="span">INSTRUKTOR</div>
+                </div>
+                <div class="blok">
+                    <input type="checkbox" name="role[]" value="sędzia">
+                    <div class="span">SĘDZIA</div>
+                </div>
+                <div class="blok">
+                    <input type="checkbox" name="role[]" value="właściciel">
+                    <div class="span">Właściciel</div>
+                </div>
+                <div id="dodatkowePola" style="display: none;">
+                    <div style="display: flex; flex-direction: column; width: 320px; margin-right: 10px; margin-top: 40px;">
+                        <input type="text" name="nazwa_strzelnicy" placeholder="Nazwa strzelnicy">
+                        <input type="text" name="adres_strzelnicy" placeholder="Adres strzelnicy">
+                        <input type="text" name="telefon_strzelnicy" placeholder="Numer telefonu strzelnicy">
+                        <input type="text" name="email_strzelnicy" placeholder="E-mail strzelnicy">
+                        <input type="text" name="nip_strzelnicy" placeholder="NIP strzelnicy">
+                        <input type="text" name="regon_strzelnicy" placeholder="REGON strzelnicy">
+                    </div>
+                </div>
+                
+                <script>
+                    function pokazDodatkowePola(checkbox) {
+                        var dodatkowePola = document.getElementById("dodatkowePola");
+                        if (checkbox.checked) {
+                            dodatkowePola.style.display = "block";
+                        } else {
+                            dodatkowePola.style.display = "none";
+                        }
+                    }
+                </script>
+            </div>
+            <div class="przyciski">
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie1" style="transform: scale(2);">
+                        <span>
+                            Wysłanie formularza jest równoznaczne ze złożeniem poniższego oświadczenia:
+                            Deklaruję chęć wstąpienia do Stowarzyszenia Gentlemen’s Shooting Club z siedzibą w Chełmie Śląskim, NIP: 6462992401, REGON: 520492390,
+                            KRS: 0000933553. Oświadczam, że znane mi są postanowienia Statutu. Zobowiązuje się do przestrzegania przepisów prawnych, regulaminów,
+                            Statutu i zawartych w nich ustaleń oraz uchwał Władz Stowarzyszenia. Jednocześnie zobowiązuje się do regularnego opłacania składek
+                            członkowskich (numer konta: 92 1140 2004 0000 3102 8203 2366). Oświadczam, że nie jestem karany(a) prawomocnym orzeczeniem sądu.
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie2" style="transform: scale(2);" required>
+                        <span>
+                            Wysłanie formularza jest równoznaczne z oświadczeniem, że wszystkie dane podane w deklaracji członkowskiej są prawdziwe i zgodne ze stanem
+                            faktycznym oraz, że o każdej zaistniałej zmianie będę informował(a) Zarząd Stowarzyszenia.
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+                <!-- Pozostałe wpisy prawne -->
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie3" style="transform: scale(2);" required>
+                        <span>
+                            Oświadczam, że zapoznałem się z przepisami bezpieczeństwa obowiązującymi w strzelectwie sportowym, przepisami zachowania się na strzelnicy,
+                            zasadami obchodzenia się z bronią i akceptuję je oraz zobowiązuję się do ich przestrzegania.
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie4" style="transform: scale(2);">
+                        <span>
+                            Oświadczam, że wyrażam zgodę na upowszechnianie mojego wizerunku z wszelkich form działalności organizowanych przez Gentlemen’s Shooting
+                            Club w celu umieszczenia ich na stronie stowarzyszenia oraz mediach społecznościowych.
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie5" style="transform: scale(2);">
+                        <span>
+                            Wysłanie deklaracji członkowskiej jest równoznaczne ze zgodą na otrzymywanie na podany w formularzu adres poczty elektronicznej informacji
+                            o imprezach i projektach organizowanych przez Stowarzyszenia Gentlemen’s Shooting Club oraz treści marketingowych w formie newslettera
+                            wysyłanych przez Stowarzyszenia Gentlemen’s Shooting Club w imieniu własnym i jego kontrahentów.
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+                <div class="ramka-czerwona">
+                    <div class="blok">
+                        <input type="checkbox" name="zaznaczenie6" style="transform: scale(2);" required>
+                        <span>
+                            Wysłanie formularza jest równoznaczne z wyrażeniem zgody na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji
+                            celów statutowych Stowarzyszenia (zgodnie z ustawą z dnia 10 maja 2018 roku o ochronie danych osobowych (Dz. Ustaw z 2018, poz. 1000 z późn.
+                            zm.) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony
+                            osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy
+                            95/46/WE (RODO)).
+                            <b>Akceptuję *</b>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <h3>
+                Zgodnie z art. 13 Ogólnego Rozporządzenia Parlamentu Europejskiego i Rady (UE) o ochronie danych osobowych z dnia 27 kwietnia 2016 r.
+                (Dz. Urz. UE L 119 z 04.05.2016 z późn. zm.) dalej RODO informujemy, że: 
+            </h3>
+            <ol>
+                <li>Administratorem Pani/Pana danych osobowych jest Stowarzyszenie Gentlemen’s Shooting Club z siedzibą w Chełmie Śląskim (41-403),
+                    przy ul. Chełmskiej 9a;</li>
+                <li>Kontakt z Inspektorem Ochrony Danych - biuro.gsc@gmail.com;<br>Pani/Pana dane osobowe przetwarzane będą w celu realizacji celów statutowych Stowarzyszenia Gentlemen’s Shooting Club, w związku ze złożoną</li>
+                <li>deklaracją przystąpienia i uczestnictwa w w/w Stowarzyszeniu. Dane mogą być również wykorzystywane do celów informacyjnych przy innych
+                    wydarzeniach organizowanych przez Stowarzyszenie Gentlemen’s Shooting Club;</li>
+                <li>Odbiorcami Pani/Pana danych osobowych będą wyłącznie podmioty uprawnione do uzyskania danych osobowych na podstawie przepisów prawa;</li>
+                <li>Pani/Pana dane osobowe przechowywane będą przez okres trwania członkostwa oraz przez okres 5 lat od jego zakończenia;</li>
+                <li>Posiada Pani/Pan prawo do żądania od administratora dostępu do danych osobowych, ich sprostowania, usunięcia lub ograniczenia przetwarzania,
+                    wniesienia sprzeciwu wobec przetwarzania danych, przenoszenia danych oraz prawo do cofnięcia zgody;</li>
+                <li>W sytuacji, gdy uzna Pan/Pani, że przetwarzanie danych osobowych narusza przepisy RODO posiada Pani/ Pan prawo do wniesienia skargi
+                    do organu nadzorczego w Polsce;</li>
+                <li>Podanie danych osobowych jest wymogiem umownym i ma charakter obowiązkowy. Konsekwencją niepodania danych jest brak możliwości
+                    przystąpienia do stowarzyszenia.</li>
+            </ol>
+            <input type="submit" name="register" value="Zarejestruj się">
+        </form>
+    </div>
+</div>

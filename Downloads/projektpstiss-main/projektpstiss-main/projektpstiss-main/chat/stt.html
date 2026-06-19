@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Strzelecki</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Chatbot Strzelecki</h1>
+    <div id="chat-container">
+        <div id="chat"></div>
+        <input type="text" id="user-input" placeholder="Zadaj pytanie...">
+        <button onclick="send()">Wyślij</button>
+    </div>
+
+    <script>
+        // Funkcja wysyłająca zapytanie do serwera PHP i odbierająca odpowiedź
+        function send() {
+            var userInput = document.getElementById("user-input").value;
+            document.getElementById("chat").innerHTML += "<p>Ty: " + userInput + "</p>";
+            
+            $.ajax({
+                url: "bot.php",
+                type: "POST",
+                data: { question: userInput },
+                success: function(response) {
+                    document.getElementById("chat").innerHTML += "<p>Bot: " + response + "</p>";
+                },
+                error: function(xhr, status, error) {
+                    alert("Wystąpił błąd podczas komunikacji z serwerem.");
+                }
+            });
+
+            // Wyczyść pole input po wysłaniu pytania
+            document.getElementById("user-input").value = "";
+        }
+
+        // Funkcja pobierająca pierwszą wiadomość od bota po załadowaniu strony
+        $(document).ready(function() {
+            $.ajax({
+                url: "bot.php",
+                type: "POST",
+                success: function(response) {
+                    document.getElementById("chat").innerHTML += "<p>Bot: " + response + "</p>";
+                },
+                error: function(xhr, status, error) {
+                    alert("Wystąpił błąd podczas komunikacji z serwerem.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
